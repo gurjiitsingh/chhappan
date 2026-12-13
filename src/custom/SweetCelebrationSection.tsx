@@ -24,7 +24,7 @@ export default function SweetCelebrationSection() {
 
               {/* Replace with your own image */}
               <img
-                src="/images/hero-11.png"
+                src="/images/sweet-celebrationSection.webp"
                 alt="Traditional Indian sweets beautifully presented for celebrations"
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

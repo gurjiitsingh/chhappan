@@ -27,7 +27,7 @@ export default function AboutUs() {
 
               {/* Replace with your own image */}
               <img
-                src="/images/hero-2.png"
+                src="/images/about-us.webp"
                 alt="Beautiful assortment of traditional Indian sweets"
                 loading="lazy"
                 className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"

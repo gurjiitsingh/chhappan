@@ -17,7 +17,7 @@ export default function MithaiParallaxBanner() {
         rgba(55, 8, 20, 0.70),
         rgba(20, 10, 8, 0.78)
       ),
-      url('/images/bg-image.png')
+      url('/images/bg-image.webp')
     `,
     backgroundSize: "cover",
     backgroundPosition: "center",
