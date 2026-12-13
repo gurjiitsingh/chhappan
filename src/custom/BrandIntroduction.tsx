@@ -9,7 +9,7 @@ const playfairDisplay = Playfair_Display({
 });
 function BrandIntroduction() {
   return (
-    <section className="relative isolate overflow-hidden bg-white px-5 pb-10 pt-12 sm:px-8 sm:pb-16 sm:pt-16 lg:pb-20 lg:pt-20">
+    <section className="relative isolate overflow-hidden bg-white px-5 pb-5 pt-2 sm:px-8 sm:pb-6 sm:pt-2 lg:pb-8 lg:pt-2">
 
       {/* Strong visible corner gradient */}
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_#E8C995_0%,_#F4E4C8_25%,_#FFF8ED_48%,_transparent_75%)]" />
@@ -47,35 +47,35 @@ function BrandIntroduction() {
           >
             A Sweet Tradition,
             <span className="mt-2 block italic text-[#800020]">
-              Chhappan Bhog
+              Chhappan Bhog UK
             </span>
           </h2>
 
           
 
           {/* Gold ornament */}
-          {/* <div className="my-7 flex items-center justify-center gap-3">
+          <div className="my-7 flex items-center justify-center gap-3">
             <span className="h-px w-14 bg-[#D5B27D]/70 sm:w-20" />
 
             <span className="text-2xl text-[#C49A5A]">✦</span>
 
             <span className="h-px w-14 bg-[#D5B27D]/70 sm:w-20" />
-          </div> */}
+          </div>
 
           {/* Description */}
-          {/* <p className="mx-auto max-w-2xl text-sm leading-8 text-[#786456] sm:text-base sm:leading-9">
+          <p className="mx-auto max-w-2xl text-sm leading-8 text-[#786456]   sm:leading-9">
             At Chhappan Bhog, we celebrate the timeless art of
             traditional Indian sweets. From cherished mithai classics
             to delightful treats, every sweet brings a little taste
             of India's rich heritage and the joy of sharing.
-          </p> */}
+          </p>
 
           {/* Signature line */}
-          {/* <p
-            className={`${frankRuhlLibre.className} mt-8 text-lg italic tracking-wide text-[#800020] sm:text-xl`}
+          <p
+            className={` mt-8 text-lg italic tracking-wide text-[#800020] sm:text-xl`}
           >
             Made for Moments Worth Celebrating
-          </p> */}
+          </p>
 
         </div>
 

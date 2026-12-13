@@ -67,7 +67,7 @@ export default function BestOfMonth() {
 
   return (
     
-<section className="relative   overflow-hidden bg-gradient-to-br from-[#17070B] via-[#3B0B18] to-[#24170F] py-12 text-[#F8EBDD] sm:my-12 sm:py-16">
+<section className="relative   overflow-hidden bg-gradient-to-br from-[#17070B] via-[#3B0B18] to-[#24170F] py-12 text-[#F8EBDD]   sm:py-16">
 
   {/* Subtle burgundy glow */}
   <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#800020]/25 blur-[100px]" />

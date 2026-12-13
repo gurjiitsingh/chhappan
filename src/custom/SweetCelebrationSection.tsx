@@ -5,7 +5,7 @@ import React from "react";
 
 export default function SweetCelebrationSection() {
   return (
-    <section className="relative my-12 overflow-hidden bg-[#FFF9F1] py-14 sm:my-16 sm:py-20 lg:py-24">
+    <section className="relative   overflow-hidden bg-[#FFF9F1] py-14   sm:py-20 lg:py-24">
 
       {/* Decorative background */}
       <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#D6AD70]/15 blur-[90px]" />

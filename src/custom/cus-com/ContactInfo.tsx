@@ -90,7 +90,7 @@ export default function ContactInfo({ outlet, schedule }: any) {
   ];
 
   return (
-    <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24">
+    <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-20 lg:py-24 bg-green-500">
       {/* Decorative background glows */}
       <div className="pointer-events-none absolute -left-32 -top-32 h-80 w-80 rounded-full bg-[#800020]/[0.06] blur-[90px]" />
       <div className="pointer-events-none absolute -bottom-32 -right-32 h-80 w-80 rounded-full bg-[#D6AD70]/20 blur-[90px]" />
