@@ -31,6 +31,7 @@ import toast from "react-hot-toast";
 export type CarouselType = {
   id: string;
   image: string;
+  mobileImage?: string;
   title: string;
   description: string;
   link: string;
@@ -118,11 +119,14 @@ export default function CarouselImagesForm({
           return;
         }
 
-        setImages(
-          normaliseCarousels(
-            loaded ?? []
-          )
-        );
+      setImages(
+  normaliseCarousels(
+    (loaded ?? []).map((carousel) => ({
+      ...carousel,
+      mobileImage: carousel.mobileImage || "",
+    }))
+  )
+);
       } catch (error) {
         console.error(
           "CAROUSEL_LOAD_ERROR",
@@ -181,11 +185,11 @@ export default function CarouselImagesForm({
     const formData =
       new FormData();
 
-    formData.append(
-      "file",
-      file,
-      `${imageId}.jpg`
-    );
+ formData.append(
+  "file",
+  compressedFile,
+  `${imageId}.jpg`
+);
 
     // ========================================================
     // UPLOAD TO CLOUDINARY
@@ -213,6 +217,7 @@ if (!result.url) {
 const newCarousel: CarouselType = {
   id: imageId,
   image: result.url,
+  mobileImage: "",
   title: `Slide ${imageNumber}`,
   description: "",
   link: "",
@@ -259,6 +264,74 @@ const newCarousel: CarouselType = {
       ])
     );
   }
+
+  async function uploadSlideImage(
+  index: number,
+  file: File,
+  field: "image" | "mobileImage"
+) {
+  try {
+    setUploading(true);
+
+    // Compress image
+    const compressedFile = await imageCompression(
+      file,
+      {
+        maxWidthOrHeight: field === "mobileImage" ? 900 : 1600,
+        maxSizeMB: 0.5,
+        initialQuality: 0.85,
+        useWebWorker: true,
+      }
+    );
+
+    // Prepare FormData
+    const formData = new FormData();
+
+    formData.append(
+      "file",
+      compressedFile,
+      `${createImageId()}.jpg`
+    );
+
+    // Upload to Cloudinary
+    const result = await uploadCarouselImage(formData);
+
+    if (!result.success || !result.url) {
+      throw new Error(
+        result.error || "Image upload failed."
+      );
+    }
+
+    // Update local carousel
+    setImages((current) =>
+      current.map((carousel, itemIndex) =>
+        itemIndex === index
+          ? {
+              ...carousel,
+              [field]: result.url,
+            }
+          : carousel
+      )
+    );
+
+    toast.success(
+      field === "mobileImage"
+        ? "Mobile image uploaded successfully"
+        : "Desktop image uploaded successfully"
+    );
+
+  } catch (error) {
+    console.error("CAROUSEL_IMAGE_UPLOAD_ERROR", error);
+
+    toast.error(
+      error instanceof Error
+        ? error.message
+        : "Image upload failed."
+    );
+  } finally {
+    setUploading(false);
+  }
+}
 
   // ==========================================================
   // ADD FILES
@@ -968,6 +1041,100 @@ const newCarousel: CarouselType = {
                         ================================== */}
 
                         <div className="space-y-4 p-4">
+
+
+{/* MOBILE IMAGE */}
+
+<div className="space-y-2">
+
+  <label className="block text-xs font-medium text-gray-600">
+    Mobile Image (Optional)
+  </label>
+
+  {carousel.mobileImage ? (
+    <div className="relative overflow-hidden rounded-lg border bg-gray-50">
+
+      <img
+        src={carousel.mobileImage}
+        alt="Mobile carousel preview"
+        className="h-40 w-full object-contain"
+      />
+
+      <button
+        type="button"
+        onClick={() => {
+          setImages((current) =>
+            current.map((item, itemIndex) =>
+              itemIndex === index
+                ? { ...item, mobileImage: "" }
+                : item
+            )
+          );
+        }}
+        disabled={saving || uploading}
+        className="absolute right-2 top-2 rounded-md bg-red-600 px-3 py-1.5 text-xs text-white hover:bg-red-700 disabled:opacity-50"
+      >
+        Remove
+      </button>
+
+    </div>
+  ) : (
+    <div className="flex min-h-28 flex-col items-center justify-center rounded-lg border-2 border-dashed border-gray-300 bg-gray-50">
+
+      <ImagePlus className="mb-2 h-6 w-6 text-gray-400" />
+
+      <p className="text-xs text-gray-500">
+        No mobile image uploaded
+      </p>
+
+    </div>
+  )}
+
+  <label
+    className={`
+      inline-flex cursor-pointer items-center gap-2
+      rounded-md border border-gray-300
+      bg-white px-3 py-2 text-xs font-medium
+      text-gray-700 hover:bg-gray-50
+      ${uploading || saving ? "pointer-events-none opacity-50" : ""}
+    `}
+  >
+
+    <ImagePlus className="h-4 w-4" />
+
+    {carousel.mobileImage
+      ? "Replace Mobile Image"
+      : "Upload Mobile Image"}
+
+    <input
+      type="file"
+      accept="image/*"
+      className="hidden"
+      disabled={uploading || saving}
+      onChange={(event) => {
+        const file = event.target.files?.[0];
+
+        if (file) {
+          void uploadSlideImage(
+            index,
+            file,
+            "mobileImage"
+          );
+        }
+
+        event.target.value = "";
+      }}
+    />
+
+  </label>
+
+  <p className="text-[11px] text-gray-400">
+    Recommended: 750 × 1000 px (portrait).
+    Desktop image will be used if this is empty.
+  </p>
+
+</div>
+
 
                           {/* TITLE */}
 

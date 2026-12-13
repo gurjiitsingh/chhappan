@@ -17,11 +17,11 @@ const breeSerif = Bree_Serif({
 
 export default function HeroSectionCustom() {
   return (
-    // <section className="relative isolate min-h-[90vh] w-full overflow-hidden bg-[#24170f]">
- <section className="relative isolate min-h-[90vh] w-full  mt-30 "> 
+    <section className="relative isolate min-h-[60vh] w-full overflow-hidden bg-[#24170f]">
+{/*    <section className="relative isolate min-h-[50vh] w-full  mt-30 ">  */}
       {/* Background */}
       <Image
-        src="/images/hero-22.png"
+        src="/images/hero-101.webp"
         alt="Traditional Indian sweets and mithai"
         fill
         priority
@@ -30,12 +30,12 @@ export default function HeroSectionCustom() {
       />
 
       {/* Soft edge shading - bright centre */}
-      {/* <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/45 via-transparent to-black/10" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-black/45 via-transparent to-black/10" />
 
-      <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/45 via-transparent to-transparent" /> */}
+      <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-t from-black/45 via-transparent to-transparent" />
 
       {/* Warm golden glow */}
-      {/* <div className="pointer-events-none absolute -left-24 top-20 z-[3] h-80 w-80 rounded-full bg-[#ea9244]/20 blur-[100px]" /> */}
+      <div className="pointer-events-none absolute -left-24 top-20 z-[3] h-80 w-80 rounded-full bg-[#ea9244]/20 blur-[100px]" />
 
       {/* Main Content */}
       <div className="relative z-10 mx-auto flex min-h-[90vh] max-w-7xl items-center px-6 py-24 md:px-12">

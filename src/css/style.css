@@ -2,14 +2,18 @@
     /*  font-family: "DaysOne-Regular" !important;*/
   
     }
-    h2, h3, h5 {
+    h2   {
+    font-family: "Playfair Display", serif;
+   
+   
+  }
+      h2, h3, h5 {
     /* font-family: Raleway-Regular !important;
      font-family: 'Dosis', sans-serif;
    */
    
    
   }
-  
   h6 {
     /* font-family: Raleway-Regular !important;
       font-family: 'Dosis', sans-serif;
