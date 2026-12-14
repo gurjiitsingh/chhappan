@@ -46,7 +46,7 @@ const Header = () => {
   if (!hasMounted) return null;
 
   return (
-    <header className="fixed left-0 top-0 z-50 w-full">
+    <header className="fixed left-0 top-0 z-10 w-full">
 
       {/* Noble Burgundy Top Bar */}
       <div
