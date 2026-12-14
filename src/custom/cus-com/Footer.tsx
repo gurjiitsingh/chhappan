@@ -148,7 +148,7 @@ export default function Footer({ outlet }: Props) {
             >
               <img
                 className="h-20 w-auto max-w-[220px] object-contain"
-                src={outlet?.logo || "/logo.jpg"}
+                src={outlet?.logo || "images/logo.jpg"}
                 alt={fallbackText.logo_alt}
               />
             </Link>
