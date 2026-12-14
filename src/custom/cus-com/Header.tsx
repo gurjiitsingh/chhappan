@@ -9,6 +9,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Cormorant_Garamond } from "next/font/google";
+import CartHeader from "../CartBottom/CartHeader";
 
 export const headerFlags = {
   SHOW_LANGUAGE_SWITCHER: process.env.NEXT_PUBLIC_SHOW_LANGUAGE_SWITCHER === "1",
@@ -107,9 +108,14 @@ const Header = () => {
           </div>
 
           {/* Right Side */}
-          <div className="ml-auto hidden items-center gap-3 lg:flex">
-            {/* Optional language switcher / login */}
-          </div>
+        {/* Right Side - Desktop Cart */}
+{/* <div className="ml-auto flex items-center gap-3"> */}
+<div className="ml-auto flex shrink-0 items-center"> 
+  {/* <div className="hidden lg:flex items-center"> */}
+    <CartHeader />
+  {/* </div> */}
+
+</div>
 
         </div>
       </div>

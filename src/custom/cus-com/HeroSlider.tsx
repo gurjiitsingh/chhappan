@@ -66,7 +66,7 @@ export default function HeroSlider() {
   if (!images.length) return null;
 
   return (
-    <section className="w-full overflow-hidden mt-30">
+    <section className="w-full overflow-hidden ">
       <Swiper
         modules={[Autoplay]}
         autoplay={{

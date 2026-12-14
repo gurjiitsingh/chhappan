@@ -190,7 +190,7 @@ export default function BestOfMonth() {
 
                 {/* Product name */}
                 <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-14">
-                  <h3 className="text-lg font-semibold tracking-wide text-white drop-shadow-md sm:text-xl">
+                  <h3 className="text-lg font-semibold tracking-wide text-red-900 drop-shadow-md sm:text-xl">
                     {product.name}
                   </h3>
                 </div>
