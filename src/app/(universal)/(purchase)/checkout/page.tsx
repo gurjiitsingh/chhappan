@@ -17,7 +17,7 @@ export default async function Page() {
   }
 
   return (
-<div className="max-w-7xl m-auto grid grid-cols-1 md:grid-cols-2 gap-4">
+<div className="max-w-7xl px-1 md:m-auto grid grid-cols-1 md:grid-cols-2 gap-4">
   {/* Left column */}
   <div className="flex flex-col gap-3 min-w-0">
     <SetDeliveryType />
