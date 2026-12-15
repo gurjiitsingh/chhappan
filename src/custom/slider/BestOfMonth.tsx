@@ -8,6 +8,14 @@ import {
   FaChevronRight,
   FaUtensils,
 } from "react-icons/fa";
+
+import { Oooh_Baby } from "next/font/google";
+
+const ooohBaby = Oooh_Baby({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
  
 import ProductCardPrductOfMonth from "./ProductCardPOM";
 
@@ -15,7 +23,9 @@ import ProductCardPrductOfMonth from "./ProductCardPOM";
  // const headingFont = "Unna";
  // const headingFont = "Prata";
   const headingFont = "Italiana";
- const headingFont2 = "playfair display"
+ //const headingFont2 = "playfair display"
+// const headingFont2 = "Parisienne"
+const headingFont2 = "Oooh Baby"
 
   //  const headingFont = "Ovo";
  // const headingFont = "Mate";
@@ -91,9 +101,8 @@ export default function BestOfMonth() {
 </h2>
 */}
  
-  <h2
-  style={{ fontFamily: `"${headingFont2}", serif` }}
-  className="font-thin text-4xl   leading-tight tracking-wide text-[#FFF3E5] sm:text-5xl md:text-6xl"
+ <h2
+  className={`${ooohBaby.className} text-4xl leading-tight tracking-wide text-[#FFF3E5] sm:text-5xl md:text-6xl`}
 >
   Our Popular{" "}
   <span className="text-[#E8B978]">Mithai</span>
@@ -190,8 +199,11 @@ export default function BestOfMonth() {
 
                 {/* Product name */}
                 <div className="absolute inset-x-0 bottom-0 z-10 px-4 pb-4 pt-14">
-                  <h3 className="text-lg font-semibold tracking-wide text-red-900 drop-shadow-md sm:text-xl">
+                  <h3 className="text-lg font-semibold tracking-wide text-slate-200 drop-shadow-md sm:text-xl">
+                  
+                  <span  className={`${ooohBaby.className} `}>
                     {product.name}
+                    </span>
                   </h3>
                 </div>
 

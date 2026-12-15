@@ -150,21 +150,24 @@ return (
               key={category.id}
               className="flex-shrink-0 snap-start"
             >
+                 {/* rounded-2xl border bg-white */}
+
+                  {/* ${
+                    isActive
+                      ? "border-[#B58B4D] ring-2 ring-[#C6A15B]/50 bg-[#F1E4D0] shadow-[0_5px_18px_rgba(91,65,42,0.16)]"
+                      : "border-[#C6A15B]/60 ring-1 ring-[#D8BD82]/40 shadow-[0_3px_12px_rgba(91,65,42,0.08)] hover:-translate-y-1 hover:border-[#B58B4D] hover:shadow-[0_7px_18px_rgba(91,65,42,0.14)]"
+                  } */}
               <button
                 type="button"
                 onClick={() => setProductCategoryIdG(category.id)}
                 className={`
                   group relative flex h-[170px] w-[120px]
                   flex-col items-center gap-3 overflow-hidden
-                  rounded-2xl border bg-[#FFF9EF]
+               
                   p-2 transition-all duration-300 ease-out
                   sm:h-[180px] sm:w-[140px] sm:p-2.5
 
-                  ${
-                    isActive
-                      ? "border-[#B58B4D] ring-2 ring-[#C6A15B]/50 bg-[#F1E4D0] shadow-[0_5px_18px_rgba(91,65,42,0.16)]"
-                      : "border-[#C6A15B]/60 ring-1 ring-[#D8BD82]/40 shadow-[0_3px_12px_rgba(91,65,42,0.08)] hover:-translate-y-1 hover:border-[#B58B4D] hover:shadow-[0_7px_18px_rgba(91,65,42,0.14)]"
-                  }
+                 
                 `}
               >
                 {/* =================================================
@@ -172,8 +175,8 @@ return (
                 ================================================= */}
                 <div
                   className={`
-                    relative h-[100px] w-full shrink-0
-                    overflow-hidden rounded-xl border
+                    relative h-[100px] w-[110px] shrink-0
+                    overflow-hidden rounded-full border
                     transition-all duration-300
                     sm:h-[110px]
 

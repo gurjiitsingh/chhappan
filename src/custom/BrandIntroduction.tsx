@@ -11,12 +11,11 @@ function BrandIntroduction() {
   return (
     <section className="relative isolate overflow-hidden bg-white px-5 pb-5 pt-2 sm:px-8 sm:pb-6 sm:pt-2 lg:pb-8 lg:pt-2">
 
-      {/* Strong visible corner gradient */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_#E8C995_0%,_#F4E4C8_25%,_#FFF8ED_48%,_transparent_75%)]" />
+     {/* Top-right yellow corner glow */}
+<div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(245,210,130,0.55)_0%,_rgba(255,239,195,0.28)_22%,_transparent_48%)]" />
 
-      {/* Subtle opposite corner warmth */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(128,0,32,0.07),_transparent_45%)]" />
-
+{/* Bottom-left yellow corner glow */}
+<div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(245,210,130,0.50)_0%,_rgba(255,239,195,0.24)_22%,_transparent_48%)]" />
       <div className="relative mx-auto max-w-5xl">
 
         {/* Decorative top ornament */}
@@ -63,7 +62,7 @@ function BrandIntroduction() {
           </div>
 
           {/* Description */}
-          <p className="mx-auto max-w-2xl text-sm leading-8 text-[#786456]   sm:leading-9">
+          <p className="mx-auto max-w-2xl text-[14px] leading-8 text-[#786456]   sm:leading-9">
             At Chhappan Bhog, we celebrate the timeless art of
             traditional Indian sweets. From cherished mithai classics
             to delightful treats, every sweet brings a little taste

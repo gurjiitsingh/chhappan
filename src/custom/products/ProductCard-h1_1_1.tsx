@@ -186,8 +186,8 @@ return (
 
     <div 
    className="group relative flex w-full flex-col overflow-hidden
-rounded-2xl border border-[#C6A15B]
-ring-1 ring-[#D8BD82]/60
+ 
+ 
 bg-[#FFF9EF]
 shadow-[0_5px_20px_rgba(91,65,42,0.10)]
 transition-all duration-300
@@ -219,7 +219,7 @@ sm:w-[48%] lg:w-[31.5%]"    >
 
         {/* DISCOUNT BADGE */}
         {priceDiscounted && (
-          <div className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#800020] px-3 py-1.5 text-[11px] font-bold tracking-wide text-white shadow-md">
+          <div className="absolute left-3 top-3 rounded-full border border-white/60 bg-[#9e4602] px-3 py-1.5 text-[11px] font-bold tracking-wide text-white shadow-md">
             SPECIAL PRICE
           </div>
         )}
@@ -238,12 +238,12 @@ sm:w-[48%] lg:w-[31.5%]"    >
           PRODUCT DETAILS
       ================================================= */}
 
-    <div className="flex flex-1 flex-col bg-[#F1E4D0] p-3.5 sm:p-4">
+    <div className="flex flex-1 flex-col bg-white p-3.5 sm:p-4">
 
         {/* PRODUCT NAME */}
       <div className="flex flex-1 flex-col">
 
-          <h3  className="line-clamp-2 font-serif text-lg font-bold leading-snug text-[#3B0A12] sm:text-xl">
+          <h3  className="line-clamp-2 font-serif text-lg font-bold leading-snug text-[#d1a57c] sm:text-xl">
             {product.name}
           </h3>
 
@@ -273,7 +273,7 @@ sm:w-[48%] lg:w-[31.5%]"    >
 
             {priceDiscounted ? (
               <>
-                <span className="text-xl font-extrabold text-[#800020]">
+                <span className="text-xl font-extrabold text-[#d1a57c]  ">
                   {priceDiscounted}
                 </span>
 
@@ -290,7 +290,7 @@ sm:w-[48%] lg:w-[31.5%]"    >
           </div>
 
           {priceDiscounted && (
-            <span className="rounded-full bg-[#F8E8E8] px-2.5 py-1 text-[10px] font-bold text-[#800020]">
+            <span className="rounded-full bg-[#f2f0e6] px-2.5 py-1 text-[10px] font-bold text-[#e2a954]  ">
               OFFER
             </span>
           )}
