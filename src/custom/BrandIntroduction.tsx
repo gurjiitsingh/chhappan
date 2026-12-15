@@ -7,6 +7,14 @@ const playfairDisplay = Playfair_Display({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+import { Oooh_Baby } from "next/font/google";
+
+const ooohBaby = Oooh_Baby({
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
 function BrandIntroduction() {
   return (
     <section className="relative isolate overflow-hidden bg-white px-5 pb-5 pt-2 sm:px-8 sm:pb-6 sm:pt-2 lg:pb-8 lg:pt-2">
@@ -41,11 +49,14 @@ function BrandIntroduction() {
           </p>
 
           {/* Elegant Frank Ruhl Libre heading */}
-          <h2
-            className={`${playfairDisplay.className} text-4xl font-medium leading-[1.2] tracking-wide text-[#4A2527] sm:text-5xl md:text-6xl lg:text-7xl`}
+          <h2        
+          className={`${ooohBaby.className} text-4xl font-medium leading-[1.2] tracking-wide text-[#4A2527] sm:text-5xl md:text-6xl lg:text-7xl`}
           >
             A Sweet Tradition,
-            <span className="mt-2 block italic text-[#800020]">
+            <span className={`${playfairDisplay.className} mt-2 block italic text-[#800020]`}>
+ 
+        
+
               Chhappan Bhog UK
             </span>
           </h2>
