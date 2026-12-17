@@ -4,7 +4,7 @@ const TopMargin = () => {
  
 
   return (
-   <div className="mt-32"></div>
+   <div className="mt-15"></div>
   );
 };
 

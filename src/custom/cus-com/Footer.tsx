@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -58,22 +57,12 @@ export default function Footer({ outlet }: Props) {
   const fallbackBrand = {
     brand_name:
       outlet?.outletName || BRANDING?.brand_name || "Chhappan Bhog",
-
     poweredBy: BRANDING?.poweredBy || "Powered by",
-
     poweredByUrl:
       BRANDING?.poweredByUrl || "https://www.gstadeveloper.com",
-
-    copyright: {
-      prefix: BRANDING?.copyright?.prefix || "Copyright ©",
-      suffix:
-        BRANDING?.copyright?.suffix || "All Rights Reserved by",
-
-      company:
-        outlet?.outletName ||
-        BRANDING?.copyright?.company ||
-        "",
-    },
+    email: outlet?.email || "[Shop email address]",
+    address:
+      outlet?.address || "Unit 5 Station Road, Cippenham, Slough SL1 6JJ",
   };
 
   const fallbackText = {
@@ -83,25 +72,24 @@ export default function Footer({ outlet }: Props) {
       links: {
         title: BRANDING?.sections?.links?.title || "Explore",
         items: BRANDING?.sections?.links?.items || [
-          { name: "Home", href: "/" },
-          { name: "Menu", href: "/menu" },
-          { name: "About Us", href: "/about" },
-          { name: "Contact", href: "/contact" },
-          { name: "Table Reservation", href: "/reservation" },
-          { name: "Allergens", href: "/allergene" },
+          { name: "Our Story", href: "#our-story" },
+          { name: "Shop Mithai", href: "#shop-mithai" },
+          { name: "Gift Boxes", href: "#gift-boxes" },
+          { name: "Visit Us", href: "#visit-us" },
         ],
       },
 
       company: {
         title: BRANDING?.sections?.company?.title || "Information",
         items: BRANDING?.sections?.company?.items || [
+          { name: "Allergens", href: "/allergene" },
           { name: "Privacy Policy", href: "/privacy" },
-          { name: "Terms of Service", href: "#" },
+          { name: "Terms", href: "/terms" },
         ],
       },
 
       social: {
-        title: BRANDING?.sections?.social?.title || "Follow Us",
+        title: BRANDING?.sections?.social?.title || "Follow us",
       },
     },
   };
@@ -119,66 +107,52 @@ export default function Footer({ outlet }: Props) {
     }
   };
 
-  const companyName =
-    getHostname(outlet?.web) ||
-    outlet?.outletName ||
-    fallbackBrand.brand_name;
-
   const poweredByHostname = getHostname(fallbackBrand.poweredByUrl);
 
   return (
-    <footer className="relative -mb-20 overflow-hidden bg-gradient-to-br from-[#260009] via-[#3B0B18] to-[#17070B] pt-16 text-[#FFF3E5] sm:pt-20">
-
-      {/* Decorative background glows */}
-      <div className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full bg-[#800020]/30 blur-[120px]" />
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[400px] w-[400px] rounded-full bg-[#D6AD70]/10 blur-[120px]" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
-
-        {/* Main footer content */}
-        <div className="grid grid-cols-1 gap-12 border-b border-[#D6AD70]/20 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10 lg:pb-16">
-
-          {/* Brand section */}
-          <div className="lg:pr-8">
-
-            {/* Logo */}
+    <footer className="relative overflow-hidden bg-[#1F4D3A] pt-16 text-[#F7EDDC] sm:pt-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 gap-10 border-b border-[#C9A24A]/25 pb-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-12 lg:pb-16">
+          {/* Column 1: Brand Section */}
+          <div className="lg:pr-6">
             <Link
               href="/"
-              className="inline-flex items-center rounded-xl bg-white/95 px-4 py-2 transition-transform duration-300 hover:scale-[1.02]"
+              className="inline-flex items-center gap-3 transition-opacity hover:opacity-90"
             >
-              <img
-                className="h-20 w-auto max-w-[220px] object-contain"
-                src={outlet?.logo || "images/logo.jpg"}
-                alt={fallbackText.logo_alt}
-              />
+              {outlet?.logo ? (
+                <div className="rounded-xl bg-[#F7EDDC] px-3 py-2">
+                  <img
+                    className="h-12 w-auto max-w-[180px] object-contain"
+                    src={outlet.logo}
+                    alt={fallbackText.logo_alt}
+                  />
+                </div>
+              ) : (
+                <>
+                <div className="rounded-xl bg-[#F7EDDC] px-3 py-2">
+                  <img
+                    className="h-12 w-auto max-w-[180px] object-contain"
+                    src="/images/logo.jpg"
+                    alt={fallbackText.logo_alt}
+                  />
+                </div>
+                </>
+              )}
             </Link>
 
-            {/* Brand name */}
-            <h3
-              className={`${fontPrice.className} mt-5 text-lg font-bold tracking-wide text-[#F1D4A5]`}
+            <p
+              className={`${fontDescription.className} mt-5 max-w-xs text-sm leading-7 text-[#CFE3D2]`}
             >
-              {fallbackBrand.brand_name}
-            </h3>
-
-            {/* Description */}
-            <p className="mt-4 max-w-sm text-sm leading-7 text-[#D6C2B9]">
-              Bringing the timeless flavours of traditional Indian sweets
-              to life's sweetest moments. Discover the joy of sharing
-              authentic mithai with the people you love.
+              Traditional Indian sweets, made to share. In partnership with
+              Anjana Bhog.
             </p>
-
-            {/* Decorative ornament */}
-            <div className="mt-6 flex items-center gap-3 text-[#D6AD70]">
-              <span className="h-px w-10 bg-[#D6AD70]/50" />
-              <span className="text-sm">✦</span>
-              <span className="h-px w-10 bg-[#D6AD70]/50" />
-            </div>
           </div>
 
-          {/* Explore links */}
+          {/* Column 2: Explore Links */}
           <div>
             <h3
-              className={`${fontTitle.className} mb-6 text-lg font-semibold tracking-wider text-[#F1D4A5]`}
+              className={`${fontTitle.className} mb-5 text-sm font-semibold uppercase tracking-[0.15em] text-[#C9A24A]`}
             >
               {fallbackText.sections.links.title}
             </h3>
@@ -189,11 +163,8 @@ export default function Footer({ outlet }: Props) {
                   <li key={`${item.href}-${idx}`}>
                     <Link
                       href={item.href}
-                      className={`${fontDescription.className} group inline-flex items-center gap-2 text-sm text-[#D6C2B9] transition-all duration-300 hover:translate-x-1 hover:text-[#F1D4A5]`}
+                      className={`${fontDescription.className} text-sm text-[#F7EDDC]/85 transition-colors hover:text-[#C9A24A]`}
                     >
-                      <span className="text-[10px] text-[#D6AD70] opacity-0 transition-opacity group-hover:opacity-100">
-                        ✦
-                      </span>
                       {item.name}
                     </Link>
                   </li>
@@ -202,10 +173,10 @@ export default function Footer({ outlet }: Props) {
             </ul>
           </div>
 
-          {/* Company links */}
+          {/* Column 3: Information Links */}
           <div>
             <h3
-              className={`${fontTitle.className} mb-6 text-lg font-semibold tracking-wider text-[#F1D4A5]`}
+              className={`${fontTitle.className} mb-5 text-sm font-semibold uppercase tracking-[0.15em] text-[#C9A24A]`}
             >
               {fallbackText.sections.company.title}
             </h3>
@@ -216,11 +187,8 @@ export default function Footer({ outlet }: Props) {
                   <li key={`${item.href}-${idx}`}>
                     <Link
                       href={item.href}
-                      className={`${fontDescription.className} group inline-flex items-center gap-2 text-sm text-[#D6C2B9] transition-all duration-300 hover:translate-x-1 hover:text-[#F1D4A5]`}
+                      className={`${fontDescription.className} text-sm text-[#F7EDDC]/85 transition-colors hover:text-[#C9A24A]`}
                     >
-                      <span className="text-[10px] text-[#D6AD70] opacity-0 transition-opacity group-hover:opacity-100">
-                        ✦
-                      </span>
                       {item.name}
                     </Link>
                   </li>
@@ -229,79 +197,79 @@ export default function Footer({ outlet }: Props) {
             </ul>
           </div>
 
-          {/* Social media */}
+          {/* Column 4: Follow Us */}
           <div>
             <h3
-              className={`${fontTitle.className} mb-6 text-lg font-semibold tracking-wider text-[#F1D4A5]`}
+              className={`${fontTitle.className} mb-5 text-sm font-semibold uppercase tracking-[0.15em] text-[#C9A24A]`}
             >
               {fallbackText.sections.social.title}
             </h3>
 
-            <p className="max-w-xs text-sm leading-7 text-[#D6C2B9]">
-              Stay connected with us for sweet updates, festive
-              inspiration and delicious treats.
-            </p>
-
-            {/* Add your social media links/icons here */}
-            <div className="mt-6 flex items-center gap-3">
-              {/* Example:
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-[#F7EDDC]/90">
               <a
-                href="YOUR_INSTAGRAM_URL"
+                href="#"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D6AD70]/30 bg-white/[0.06] text-[#F1D4A5] transition-all hover:border-[#D6AD70] hover:bg-[#800020]"
+                className="transition-colors hover:text-[#C9A24A]"
               >
-                <FaInstagram />
+                Instagram
               </a>
-              */}
+              <span className="text-[#C9A24A]">•</span>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#C9A24A]"
+              >
+                Facebook
+              </a>
+              <span className="text-[#C9A24A]">•</span>
+              <a
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-[#C9A24A]"
+              >
+                WhatsApp
+              </a>
+            </div>
+
+            <div className="mt-5">
+              <a
+                href={`mailto:${fallbackBrand.email}`}
+                className={`${fontDescription.className} text-sm text-[#CFE3D2] transition-colors hover:text-[#F7EDDC]`}
+              >
+                {fallbackBrand.email}
+              </a>
             </div>
           </div>
-
         </div>
-
-        {/* Sweet closing message */}
-        <div className="py-8 text-center">
-          <p className="font-serif text-lg italic tracking-wide text-[#F1D4A5] sm:text-xl">
-            Sweetness in Every Celebration
-          </p>
-          <p className="mt-2 text-[10px] font-medium uppercase tracking-[0.25em] text-[#C9A99A]">
-            Made to be shared • Loved by everyone
-          </p>
-        </div>
-
       </div>
 
-      {/* Footer bottom */}
-      <div className="relative border-t border-[#D6AD70]/20 bg-[#17050A]/70 px-5 py-5 sm:px-8">
-
+      {/* Footer Bottom Bar */}
+      <div className="bg-[#173b2c] px-4 py-5 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          {/* Copyright & Address */}
+          <p className="text-xs leading-6 text-[#CFE3D2]/90">
+            © {new Date().getFullYear()} {fallbackBrand.brand_name}{" "}
+            <span className="mx-1 text-[#C9A24A]">•</span>{" "}
+            {fallbackBrand.address}
+          </p>
 
           {/* Powered by */}
-          <p className="text-xs text-[#C9B3A9]">
+          <p className="text-xs text-[#CFE3D2]/80">
             {fallbackBrand.poweredBy}{" "}
             <a
               href={fallbackBrand.poweredByUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-semibold text-[#E8C995] transition-colors hover:text-white"
+              className="font-semibold text-[#C9A24A] transition-colors hover:text-[#F7EDDC]"
             >
               {poweredByHostname}
             </a>
           </p>
-
-          {/* Copyright */}
-          <p className="text-xs leading-6 text-[#C9B3A9]">
-            {fallbackBrand.copyright.prefix} {new Date().getFullYear()}{" "}
-            {fallbackBrand.copyright.suffix}{" "}
-            <span className="font-semibold text-[#E8C995]">
-              {companyName}
-            </span>
-          </p>
-
         </div>
       </div>
-
     </footer>
   );
 }

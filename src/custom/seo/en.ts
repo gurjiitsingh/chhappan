@@ -68,6 +68,7 @@ export const BRANDING = {
     { name: "Home", link: "/" },
     { name: "About Us", link: "/about" },
     { name: "Contact", link: "/contact" },
+     { name: "Shop", link: "/shop" },
     // { name: "Table Reservation", link: "/reservation" },
   ],
 
@@ -75,6 +76,7 @@ export const BRANDING = {
     { name: "Home", link: "/" },
     { name: "About Us", link: "/about" },
     { name: "Contact", link: "/contact" },
+      { name: "Shop", link: "/shop" },
     // { name: "Table Reservation", link: "/reservation" },
   ],
 

@@ -4,10 +4,11 @@ import { getSchedule } from "@/app/(universal)/action/schedule/saveDaySchedule";
 import ContactInfo from "@/custom/cus-com/ContactInfo";
 
 export default async function ContactInfoWrapper() {
-  // Use cached outlet
-  const outlet = await getCachedOutlet();
-
-  const schedule = await getSchedule();
+  // Fetch cached outlet and schedule
+  const [outlet, schedule] = await Promise.all([
+    getCachedOutlet(),
+    getSchedule(),
+  ]);
 
   const dayOrder = [
     "monday",
@@ -23,11 +24,15 @@ export default async function ContactInfoWrapper() {
     !schedule || schedule.length === 0
       ? ["No schedule available"]
       : [...schedule]
-          .sort(
-            (a, b) =>
-              dayOrder.indexOf(a.day.toLowerCase()) -
-              dayOrder.indexOf(b.day.toLowerCase())
-          )
+          .sort((a, b) => {
+            const indexA = dayOrder.indexOf(a.day.toLowerCase());
+            const indexB = dayOrder.indexOf(b.day.toLowerCase());
+
+            return (
+              (indexA === -1 ? 99 : indexA) -
+              (indexB === -1 ? 99 : indexB)
+            );
+          })
           .map((day) => {
             const formattedDay =
               day.day.charAt(0).toUpperCase() +
@@ -50,7 +55,6 @@ export default async function ContactInfoWrapper() {
               return `${formattedDay}: Closed`;
             }
 
-            // Display all opening periods for the day.
             const times = slots
               .map((slot) => `${slot.open} - ${slot.close}`)
               .join(", ");
@@ -59,7 +63,10 @@ export default async function ContactInfoWrapper() {
           });
 
   return (
-    <ContactInfo outlet={outlet} schedule={formattedSchedule} />
+    <ContactInfo
+      outlet={outlet}
+      schedule={formattedSchedule}
+    />
   );
 }
  

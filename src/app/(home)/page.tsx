@@ -9,11 +9,16 @@ import ContactInfoWrapper from "@/custom/cus-com/ContactInfoWrapper";
 import ProductsWrapper from "@/components/ProductsWrapper";
 import CategorySlider from "@/custom/slider/CategorySlider";
 import HeroSectionCustom from "@/custom/cus-com/HeroSectionCustom";
-import MithaiParallaxBanner from "@/custom/MithaiParallaxBanner";
-import SweetCelebrationSection from "@/custom/SweetCelebrationSection";
+import MithaiParallaxBanner from "@/custom/cus-components/MithaiParallaxBanner";
+import SweetCelebrationSection from "@/custom/cus-components/SweetCelebrationSection";
 import HeroSlider from "@/custom/cus-com/HeroSlider";
-import BrandIntroduction from "@/custom/BrandIntroduction";
+import BrandIntroduction from "@/custom/cus-components/BrandIntroduction";
 import FontComparison from "@/custom/FontComparison";
+import OurStorySection from "@/custom/cus-components/BrandIntroduction";
+import GiftBoxesSection from "@/custom/cus-components/GiftBoxesSection";
+import TestimonialsSection from "@/custom/cus-components/TestimonialsSection";
+import VisitUsSection from "@/custom/cus-components/VisitUsSection";
+import OccasionsSection from "@/custom/cus-components/OccasionsSection";
 
 export default function Page() {
   return (
@@ -23,22 +28,20 @@ export default function Page() {
       {/* <AOSInit /> */}
 
       {/* Sections */}
-      {/* <HeroSectionCustom /> */}
-     <HeroSlider />
+      <HeroSectionCustom />
+     {/* <HeroSlider /> */}
 
      {/* <FontComparison /> */}
-     <BrandIntroduction />
+     {/* <BrandIntroduction /> */}
+     <OurStorySection />
+     <OccasionsSection />
       <BestOfMonth />
-      <CategorySlider />
-      <Suspense fallback={<div>Loading...</div>}>
-        <ProductsWrapper />
-      </Suspense>
-<MithaiParallaxBanner />
-<SweetCelebrationSection />
-      {/* ✅ Server async component with streaming */}
-      <Suspense fallback={<div className="h-40" />}>
-        <ContactInfoWrapper />
-      </Suspense>
+      <GiftBoxesSection />
+      <TestimonialsSection />
+<VisitUsSection />
+
+
+ 
 
     </main>
   );
